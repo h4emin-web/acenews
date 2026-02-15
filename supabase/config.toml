@@ -1,0 +1,22 @@
+project_id = "wrouiakualcrnkfzhvst"
+
+[functions.crawl-news]
+verify_jwt = false
+
+[functions.crawl-regulatory]
+verify_jwt = false
+
+[functions.analyze-news]
+verify_jwt = false
+
+[functions.seed-nce-patents]
+verify_jwt = false
+
+[functions.enrich-nce-patents]
+verify_jwt = false
+
+[functions.search-external]
+verify_jwt = false
+
+[functions.search-drug-info]
+verify_jwt = false

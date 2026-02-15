@@ -1,0 +1,280 @@
+export type NewsItem = {
+  id: string;
+  title: string;
+  summary: string;
+  source: string;
+  region: "국내" | "해외";
+  country: string; // KR, US, CN, IN, EU, JP etc.
+  date: string;
+  url: string;
+  apiKeywords: string[];
+  category: string;
+};
+
+export type MfdsNotice = {
+  id: string;
+  title: string;
+  date: string;
+  type: "공문" | "공지사항" | "행정예고" | "허가";
+  url: string;
+  relatedApis: string[];
+};
+
+export const mockNews: NewsItem[] = [
+  // 2026-02
+  {
+    id: "1",
+    title: "릴리, GLP-1 수용체 작용제 기반 비만 치료제 3상 임상 성공",
+    summary: "일라이 릴리가 개발 중인 차세대 GLP-1 수용체 작용제 기반 비만 치료제가 3상 임상시험에서 유의미한 체중 감량 효과를 입증했다. 관련 원료의약품 수요 급증이 예상된다.",
+    source: "Reuters",
+    region: "해외",
+    country: "US",
+    date: "2026-02-14",
+    url: "#",
+    apiKeywords: ["세마글루타이드", "티르제파타이드", "GLP-1 원료"],
+    category: "비만 치료제",
+  },
+  {
+    id: "2",
+    title: "국내 제네릭 제약사, 고혈압 복합제 원료 수급 안정화",
+    summary: "국내 주요 제네릭 제약사들이 고혈압 복합제에 사용되는 원료의약품의 공급망을 다변화하면서 수급이 안정화되고 있다. 암로디핀과 발사르탄 원료 가격이 하향 안정세.",
+    source: "약업신문",
+    region: "국내",
+    country: "KR",
+    date: "2026-02-13",
+    url: "#",
+    apiKeywords: ["암로디핀", "발사르탄", "로사르탄", "히드로클로로티아지드"],
+    category: "고혈압",
+  },
+  {
+    id: "3",
+    title: "FDA, 신규 항암제 원료 품질 기준 강화 발표",
+    summary: "미국 FDA가 항암제에 사용되는 원료의약품의 품질 기준을 대폭 강화하는 가이드라인을 발표했다. 유전독성 불순물 관리 기준이 더욱 엄격해질 예정이다.",
+    source: "FDA News",
+    region: "해외",
+    country: "US",
+    date: "2026-02-12",
+    url: "#",
+    apiKeywords: ["이마티닙", "레날리도마이드", "카페시타빈"],
+    category: "항암제",
+  },
+  {
+    id: "4",
+    title: "삼성바이오에피스, 바이오시밀러 원료 자체 생산 확대",
+    summary: "삼성바이오에피스가 바이오시밀러 원료의약품의 자체 생산 비중을 높이기 위해 송도 공장 증설에 나섰다.",
+    source: "한국경제",
+    region: "국내",
+    country: "KR",
+    date: "2026-02-12",
+    url: "#",
+    apiKeywords: ["아달리무맙", "인플릭시맙", "에타너셉트"],
+    category: "바이오시밀러",
+  },
+  {
+    id: "5",
+    title: "인도 CDSCO, 항생제 원료 수출 규제 완화 검토",
+    summary: "인도 CDSCO가 항생제 원료의약품에 대한 수출 규제를 완화하는 방안을 검토 중이다. 아목시실린, 세팔로스포린 계열 원료의 글로벌 공급이 개선될 전망이다.",
+    source: "Pharma Times India",
+    region: "해외",
+    country: "IN",
+    date: "2026-02-11",
+    url: "#",
+    apiKeywords: ["아목시실린", "세프트리악손", "세팔렉신", "아지스로마이신"],
+    category: "항생제",
+  },
+  {
+    id: "6",
+    title: "대웅제약, 당뇨병 치료제 원료 국산화 성공",
+    summary: "대웅제약이 DPP-4 억제제 계열 당뇨병 치료제의 핵심 원료를 국산화하는 데 성공했다. 기존 중국·인도산 원료 대비 순도가 높다.",
+    source: "매일경제",
+    region: "국내",
+    country: "KR",
+    date: "2026-02-11",
+    url: "#",
+    apiKeywords: ["시타글립틴", "빌다글립틴", "리나글립틴", "메트포르민"],
+    category: "당뇨병",
+  },
+  {
+    id: "7",
+    title: "EU GMP 인증 강화로 원료의약품 수입 기준 변경",
+    summary: "유럽연합이 역외 원료의약품 제조업체에 대한 GMP 인증 기준을 강화했다. 한국 수출 업체들도 시설 개선이 필요하다.",
+    source: "EMA Bulletin",
+    region: "해외",
+    country: "EU",
+    date: "2026-02-10",
+    url: "#",
+    apiKeywords: ["오메프라졸", "에소메프라졸", "판토프라졸"],
+    category: "규제/GMP",
+  },
+  {
+    id: "8",
+    title: "한미약품, 면역항암제 원료 공급 계약 체결",
+    summary: "한미약품이 글로벌 바이오텍과 면역항암제 원료의약품 장기 공급 계약을 체결했다. PD-1 억제제 관련 원료 수요가 지속적으로 증가하는 추세.",
+    source: "팜뉴스",
+    region: "국내",
+    country: "KR",
+    date: "2026-02-10",
+    url: "#",
+    apiKeywords: ["니볼루맙", "펨브롤리주맙", "아테졸리주맙"],
+    category: "면역항암제",
+  },
+  {
+    id: "9",
+    title: "중국 NMPA, 원료의약품 DMF 등록 절차 간소화 발표",
+    summary: "중국 국가약품감독관리국(NMPA)이 원료의약품 DMF(Drug Master File) 등록 절차를 간소화하겠다고 발표했다. 중국산 원료의약품의 글로벌 수출 확대가 예상된다.",
+    source: "China Pharma Daily",
+    region: "해외",
+    country: "CN",
+    date: "2026-02-09",
+    url: "#",
+    apiKeywords: ["이부프로펜", "파라세타몰", "메트포르민", "아토르바스타틴"],
+    category: "규제/GMP",
+  },
+  {
+    id: "10",
+    title: "일본 PMDA, 제네릭 원료 품질 재검토 착수",
+    summary: "일본 PMDA가 제네릭의약품에 사용되는 원료의약품의 품질을 전수 재검토한다고 밝혔다. 최근 품질 문제가 연이어 발생한 데 따른 조치이다.",
+    source: "Nikkei Asia",
+    region: "해외",
+    country: "JP",
+    date: "2026-02-08",
+    url: "#",
+    apiKeywords: ["프라바스타틴", "칸데사르탄", "레보플록사신"],
+    category: "규제/GMP",
+  },
+  {
+    id: "11",
+    title: "인도 원료의약품 업체, 유럽 수출용 항진균제 원료 증산",
+    summary: "인도 주요 원료의약품 업체들이 유럽향 항진균제 원료 생산을 확대하고 있다. 플루코나졸과 이트라코나졸 수요가 크게 증가한 것으로 전해진다.",
+    source: "Economic Times India",
+    region: "해외",
+    country: "IN",
+    date: "2026-02-07",
+    url: "#",
+    apiKeywords: ["플루코나졸", "이트라코나졸", "보리코나졸"],
+    category: "항진균제",
+  },
+  {
+    id: "12",
+    title: "유한양행, 호흡기 치료제 원료 수입선 다변화 추진",
+    summary: "유한양행이 호흡기 치료제에 사용되는 원료의약품의 수입선을 중국에서 인도·유럽으로 다변화하는 전략을 추진 중이다.",
+    source: "의약뉴스",
+    region: "국내",
+    country: "KR",
+    date: "2026-02-06",
+    url: "#",
+    apiKeywords: ["몬테루카스트", "살부타몰", "부데소니드", "플루티카손"],
+    category: "호흡기",
+  },
+  {
+    id: "13",
+    title: "미국, 중국산 원료의약품 관세 인상 검토",
+    summary: "미국 무역대표부(USTR)가 중국산 원료의약품에 대한 관세 인상을 검토 중이다. 이 경우 글로벌 원료 공급망에 큰 변화가 예상된다.",
+    source: "Bloomberg",
+    region: "해외",
+    country: "US",
+    date: "2026-02-05",
+    url: "#",
+    apiKeywords: ["헤파린", "비타민C", "페니실린", "파라세타몰"],
+    category: "무역/공급망",
+  },
+  {
+    id: "14",
+    title: "녹십자, 혈액제제 원료 안정적 확보를 위한 글로벌 파트너십 체결",
+    summary: "녹십자가 혈액제제 원료의약품의 안정적 확보를 위해 유럽 기업과 장기 공급 파트너십을 체결했다.",
+    source: "서울경제",
+    region: "국내",
+    country: "KR",
+    date: "2026-02-04",
+    url: "#",
+    apiKeywords: ["알부민", "면역글로불린", "응고인자"],
+    category: "혈액제제",
+  },
+  {
+    id: "15",
+    title: "유럽 EMA, 니트로사민 불순물 규제 2단계 시행",
+    summary: "유럽의약품청(EMA)이 원료의약품 내 니트로사민 불순물에 대한 2단계 규제를 시행한다. 모든 화학합성 원료에 대한 위험 평가가 의무화된다.",
+    source: "Pharma Europe",
+    region: "해외",
+    country: "EU",
+    date: "2026-02-03",
+    url: "#",
+    apiKeywords: ["라니티딘", "메트포르민", "발사르탄", "이르베사르탄"],
+    category: "규제/GMP",
+  },
+];
+
+export const mockMfdsNotices: MfdsNotice[] = [
+  {
+    id: "m1",
+    title: "원료의약품 등록 관련 민원인 안내서 개정 고시",
+    date: "2026-02-13",
+    type: "공문",
+    url: "#",
+    relatedApis: ["전체 원료의약품"],
+  },
+  {
+    id: "m2",
+    title: "의약품 제조 및 품질관리기준(GMP) 해설서 일부 개정",
+    date: "2026-02-12",
+    type: "공지사항",
+    url: "#",
+    relatedApis: ["GMP 관련"],
+  },
+  {
+    id: "m3",
+    title: "니트로사민 불순물 함유 의약품 안전성 서한 발행",
+    date: "2026-02-10",
+    type: "공문",
+    url: "#",
+    relatedApis: ["라니티딘", "메트포르민"],
+  },
+  {
+    id: "m4",
+    title: "2026년 원료의약품 등록대상 지정·고시(제2차)",
+    date: "2026-02-08",
+    type: "행정예고",
+    url: "#",
+    relatedApis: ["신규 등록 대상 원료"],
+  },
+  {
+    id: "m5",
+    title: "수입 원료의약품 시험검사 면제 대상 업체 고시",
+    date: "2026-02-05",
+    type: "허가",
+    url: "#",
+    relatedApis: ["수입 원료의약품"],
+  },
+  {
+    id: "m6",
+    title: "의약품 첨가제 사용기준 일부 개정(안) 행정예고",
+    date: "2026-02-03",
+    type: "행정예고",
+    url: "#",
+    relatedApis: ["첨가제", "부형제"],
+  },
+];
+
+export const allApiKeywords = Array.from(
+  new Set(mockNews.flatMap((n) => n.apiKeywords))
+).sort();
+
+export const categories = Array.from(new Set(mockNews.map((n) => n.category)));
+
+export const countryFlags: Record<string, string> = {
+  KR: "🇰🇷",
+  US: "🇺🇸",
+  CN: "🇨🇳",
+  IN: "🇮🇳",
+  EU: "🇪🇺",
+  JP: "🇯🇵",
+};
+
+export const countryNames: Record<string, string> = {
+  KR: "한국",
+  US: "미국",
+  CN: "중국",
+  IN: "인도",
+  EU: "유럽",
+  JP: "일본",
+};

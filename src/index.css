@@ -1,0 +1,110 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 98%;
+    --foreground: 222 47% 11%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
+
+    --primary: 210 90% 42%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 215 20% 95%;
+    --secondary-foreground: 222 30% 30%;
+
+    --muted: 215 15% 93%;
+    --muted-foreground: 215 14% 46%;
+
+    --accent: 174 60% 40%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 215 20% 90%;
+    --input: 215 20% 90%;
+    --ring: 210 90% 42%;
+
+    --radius: 0.625rem;
+
+    --sidebar-background: 0 0% 100%;
+    --sidebar-foreground: 222 30% 30%;
+    --sidebar-primary: 210 90% 42%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 215 20% 95%;
+    --sidebar-accent-foreground: 222 30% 30%;
+    --sidebar-border: 215 20% 90%;
+    --sidebar-ring: 210 90% 42%;
+
+    /* Custom tokens */
+    --pharma-blue: 210 90% 42%;
+    --pharma-teal: 174 60% 40%;
+    --pharma-amber: 38 92% 50%;
+    --pharma-rose: 350 72% 50%;
+    --pharma-violet: 260 55% 50%;
+    --pharma-green: 152 60% 38%;
+    --pharma-orange: 24 85% 52%;
+    --tag-bg: 210 80% 95%;
+    --tag-text: 210 80% 35%;
+    --shadow-card: 0 1px 3px hsl(215 20% 80% / 0.4), 0 4px 12px hsl(215 20% 80% / 0.15);
+    --shadow-card-hover: 0 2px 8px hsl(215 20% 80% / 0.5), 0 8px 24px hsl(215 20% 80% / 0.2);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Inter', sans-serif;
+  }
+
+  code, .font-mono {
+    font-family: 'JetBrains Mono', monospace;
+  }
+}
+
+@layer utilities {
+  .card-elevated {
+    background: hsl(var(--card));
+    border: 1px solid hsl(var(--border));
+    box-shadow: var(--shadow-card);
+  }
+
+  .card-elevated:hover {
+    box-shadow: var(--shadow-card-hover);
+  }
+
+  .text-gradient {
+    background: linear-gradient(135deg, hsl(210 90% 42%), hsl(174 60% 40%));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .region-badge-domestic {
+    background: hsl(210 80% 95%);
+    color: hsl(210 80% 35%);
+  }
+
+  .region-badge-overseas {
+    background: hsl(38 90% 94%);
+    color: hsl(38 70% 32%);
+  }
+
+  .region-badge-mfds {
+    background: hsl(152 50% 93%);
+    color: hsl(152 50% 28%);
+  }
+}
